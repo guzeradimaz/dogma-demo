@@ -1,0 +1,16 @@
+services:
+  dogma-bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_PATH: /app/state/dogma.db
+      HTTP_HOST: 0.0.0.0
+      HTTP_PORT: 8830
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - dogma-state:/app/state
+    ports:
+      - "127.0.0.1:8830:8830"   # наружу не светим; nginx: /demo/dogma/api/ -> 127.0.0.1:8830/api/
+volumes:
+  dogma-state:

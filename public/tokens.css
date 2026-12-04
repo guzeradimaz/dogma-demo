@@ -1,0 +1,33 @@
+/* Shared design tokens for the ДОГМА proposal, site, bot and Direct emulators:
+   raw concrete and graphite, one accent - bleach blonde, the colour a coloring salon lives by. */
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@500;600;700&family=Golos+Text:wght@400;500;600;700&display=swap");
+
+:root{
+  --bg:#111213;          /* page: graphite */
+  --surface:#18191B;     /* cards */
+  --surface2:#212326;    /* raised / inputs */
+  --line:#2D3034;        /* hairlines, like concrete seams */
+  --text:#EDEBE7;
+  --text2:#B9B6B0;
+  --muted:#85837E;
+  --accent:#E3C28C;      /* the single accent: bleach blonde */
+  --accent-ink:#1B1508;  /* text on accent */
+  --accent-2:#D4B079;    /* accent hover */
+  --accent-text:#E3C28C; /* accent used as text */
+  --ok:#8DBF8B;
+  --danger:#E0786A;
+  --r:10px;
+  --pad:16px;            /* side gutter on phones */
+  --btn-h:52px;          /* fixed button height */
+  --font-head:"Fira Sans Extra Condensed","Arial Narrow",system-ui,sans-serif;
+  --font:"Golos Text",system-ui,sans-serif;
+}
+
+h1,h2,h3{font-synthesis:none}
+
+/* Buttons: fixed height, full width by default, no glow shadows, squared industrial corners. */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:var(--btn-h);
+  border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);
+  font:700 15px/1 var(--font);letter-spacing:.01em;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{background:var(--surface2);color:var(--muted);cursor:default}

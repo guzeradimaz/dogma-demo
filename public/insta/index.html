@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ДОГМА · директ · демо</title>
+<meta name="description" content="Демо-концепт ответов в Instagram Direct для ДОГМА: «сколько стоит окрашивание» - цена от-до, ссылка на калькулятор и запись в dikidi.">
+<link rel="stylesheet" href="../tokens.css">
+<script src="./brand.js"></script>
+<script src="../data/data.js"></script>
+<script src="../shared/pricing.js"></script>
+<style>
+:root{
+  --in:#24272B;
+  --head:#101114;
+  --tint:color-mix(in srgb,var(--accent) 14%,transparent);
+  --tint2:color-mix(in srgb,var(--accent) 45%,transparent);
+}
+/* the phone is Instagram's dark theme with the ДОГМА blonde accent; the page around it is graphite */
+.phone{--bg:#0F1011;--surface:#1B1C1F;--surface2:#24262A;--line:#33363B;--text:#EDEBE7;--text2:#C3C0BA;--muted:#8E8C87;
+  --accent:#E3C28C;--accent-ink:#1B1508;--ok:#79B98A;color:var(--text)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:400 15px/1.4 var(--font);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+button{font:inherit;color:inherit}
+a{color:inherit}
+svg{display:block}
+
+/* ---------- ribbon + toolbar ---------- */
+.ribbon{flex:none;display:flex;align-items:center;justify-content:center;gap:4px 14px;flex-wrap:wrap;padding:7px var(--pad);
+  background:color-mix(in srgb,var(--accent) 7%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--accent) 16%,var(--bg));
+  font-size:12.5px;color:color-mix(in srgb,var(--accent) 35%,var(--text));text-align:center}
+.ribbon a{color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap}
+.ribbon a:hover{text-decoration:underline}
+.toolbar{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px var(--pad)}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:var(--text2);
+  font:600 13px/1 var(--font);cursor:pointer;white-space:nowrap;display:flex;align-items:center}
+.seg button.on{background:var(--surface2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.badge{display:none;margin-left:6px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;
+  background:var(--accent);color:var(--accent-ink);font:700 10px/16px var(--font);text-align:center}
+.badge.show{display:inline-block}
+.play{height:40px;padding:0 16px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);
+  font:700 13.5px/1 var(--font);cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.play svg{width:12px;height:12px}
+.play.stop{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+.play .short{display:none}
+
+/* ---------- stage ---------- */
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px;padding:4px 24px 24px}
+.aside{width:330px;flex:none;align-self:center}
+.aside .kicker{font:600 11px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.aside h1{font:600 30px/1.1 var(--font-head);margin:0 0 14px;letter-spacing:-.01em}
+.aside p{color:var(--text2);margin:0 0 18px;font-size:14.5px}
+.aside ol{margin:0 0 20px;padding:0;list-style:none;counter-reset:s}
+.aside li{counter-increment:s;position:relative;padding:0 0 12px 34px;color:var(--text2);font-size:14px}
+.aside li b{color:var(--text);font-weight:600}
+.aside li::before{content:counter(s);position:absolute;left:0;top:-1px;width:22px;height:22px;border-radius:7px;
+  background:var(--surface2);border:1px solid var(--line);color:var(--accent);font:600 11px/21px var(--font);text-align:center}
+.aside .hint{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+
+.phone{position:relative;width:400px;height:min(820px,calc(100dvh - 150px));min-height:620px;flex:none;
+  border-radius:46px;background:#050506;padding:10px;border:1px solid #2A2D32}
+.screen{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;overflow:clip;background:var(--bg);
+  display:flex;flex-direction:column;isolation:isolate}
+.sbar{flex:none;height:34px;display:flex;align-items:center;justify-content:space-between;padding:4px 28px 0 32px;
+  font:600 13.5px/1 var(--font);background:var(--head)}
+.sbar .ic{display:flex;gap:6px;align-items:center}
+.pane{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.pane[hidden]{display:none}
+
+/* ---------- header ---------- */
+.head{flex:none;height:58px;display:flex;align-items:center;gap:10px;padding:0 6px 0 4px;background:var(--head);border-bottom:1px solid var(--line);z-index:3}
+.icon-btn{width:40px;height:40px;border:0;background:transparent;border-radius:20px;display:grid;place-items:center;cursor:pointer;color:var(--text);flex:none;text-decoration:none}
+.icon-btn:hover{background:rgba(255,255,255,.06)}
+.icon-btn svg{width:23px;height:23px}
+.ava{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--surface2);
+  color:var(--accent);font:700 11.5px/1 var(--font);letter-spacing:-.02em;outline:2px solid var(--accent);outline-offset:2px;margin:0 4px}
+.ava.plain{outline:0;margin:0}
+.ava.cl{background:#2A2F36;color:var(--text);outline:0}
+.who{flex:1;min-width:0}
+.who .n{font:600 14px/1.2 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .s{font-size:12.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.who .s i{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+.who .s.typing{color:var(--accent)}
+.who .s.typing i{display:none}
+
+/* ---------- thread ---------- */
+.chats{flex:1;min-height:0;position:relative}
+.log{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:4px 12px 14px;display:flex;flex-direction:column;
+  scrollbar-width:thin;scrollbar-color:#2A2D32 transparent}
+.prof{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 8px 16px}
+.prof .ava{width:84px;height:84px;font-size:23px;outline-width:3px;outline-offset:4px;margin-bottom:14px}
+.prof h2{margin:0;font:600 17px/1.25 var(--font)}
+.prof .h{color:var(--muted);font-size:13px;margin-top:4px}
+.prof .m{color:var(--text2);font-size:13px;margin-top:6px}
+.prof .vp{margin-top:12px;height:32px;padding:0 14px;border-radius:9px;border:0;background:var(--surface2);color:var(--text);font:600 13px/1 var(--font);cursor:default}
+.try{margin:2px 4px 6px;border:1px dashed #33373D;border-radius:16px;padding:10px 6px 6px}
+.try .tt{font:600 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:2px 8px 8px}
+.try button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:6px 8px;border:0;background:transparent;border-radius:11px;cursor:pointer;text-align:left}
+.try button:hover{background:rgba(255,255,255,.04)}
+.try .ib{width:32px;height:32px;border-radius:10px;background:var(--tint);color:var(--accent);display:grid;place-items:center;flex:none}
+.try .ib svg{width:17px;height:17px}
+.try b{display:block;font-weight:600;font-size:14px}
+.try small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.try .chev{margin-left:auto;color:var(--muted);width:16px;height:16px;flex:none}
+
+.sep{align-self:center;margin:16px 0 6px;font:600 11.5px/1 var(--font);color:var(--muted);letter-spacing:.02em}
+.sys{align-self:center;margin:12px 4px 4px;max-width:92%;padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);
+  color:var(--text2);font-size:12.5px;line-height:1.35;text-align:center;animation:pop .22s ease-out}
+.sys b{color:var(--text);font-weight:600}
+.sys svg{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-right:4px;color:var(--accent)}
+
+.row{display:flex;align-items:flex-end;gap:8px;margin-top:2px;max-width:84%;animation:pop .22s ease-out}
+.row.in{align-self:flex-start}
+.row.out{align-self:flex-end;flex-direction:row-reverse}
+.row.gap{margin-top:12px}
+.row.wide{width:84%}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.row .mini{width:28px;height:28px;font-size:9.5px;outline:0;margin:0 0 1px}
+.row.in.has-next .mini{visibility:hidden}
+.col{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1}
+.row.out .col{align-items:flex-end}
+.from{font-size:11.5px;color:var(--muted);margin:0 0 4px 12px}
+.from b{color:var(--text2);font-weight:600}
+.bub{padding:9px 13px;border-radius:20px;background:var(--in);font-size:14.6px;line-height:1.42;overflow-wrap:anywhere;max-width:100%}
+.bub p{margin:0}.bub p+p{margin-top:7px}
+.bub b{font-weight:700}
+.bub .muted{color:var(--muted)}
+.out .bub{background:var(--accent);color:var(--accent-ink)}
+.in.has-next .bub{border-bottom-left-radius:6px}
+.in.cont .bub{border-top-left-radius:6px}
+.out.has-next .bub{border-bottom-right-radius:6px}
+.out.cont .bub{border-top-right-radius:6px}
+.bub.card{width:100%;padding:12px 14px;border-radius:18px}
+.bub.card .ct{font:600 13px/1.3 var(--font);margin:0 0 8px}
+.bub.card .ft{font-size:12px;color:var(--muted);margin-top:8px}
+.note{display:flex;align-items:center;gap:4px;margin:5px 0 0 6px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.note svg{width:12px;height:12px;color:var(--accent)}
+.note b{color:var(--text2);font-weight:600}
+
+/* price table */
+.pt{width:100%;border-collapse:collapse;font-size:13.2px}
+.pt th{font:600 10.5px/1 var(--font);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;text-align:right;padding:0 0 7px 6px;white-space:nowrap}
+.pt th:first-child{text-align:left;padding-left:0}
+.pt td{padding:7px 0 7px 6px;border-top:1px solid rgba(255,255,255,.06);text-align:right;font-weight:600;white-space:nowrap}
+.pt td:first-child{text-align:left;padding-left:0;font-weight:500;white-space:normal;color:var(--text2)}
+.pt tr.hl td{color:var(--accent)}
+.pt tr.hl td:first-child{color:var(--text);font-weight:600}
+.pt th.hc{color:var(--accent)}
+.pt td.hc{background:var(--tint);border-radius:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.8px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;text-align:right;font-weight:600}
+/* buttons under a card (template buttons) */
+.qb{display:flex;flex-direction:column;margin:12px -14px -12px}
+.qb a,.qb button{height:44px;display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-top:1px solid rgba(255,255,255,.08);background:transparent;
+  color:var(--accent);font:600 14px/1 var(--font);text-decoration:none;cursor:pointer}
+.qb a:hover,.qb button:hover{background:rgba(255,255,255,.03)}
+.qb svg{width:13px;height:13px}
+.map{position:relative;height:120px;border-radius:12px;overflow:hidden;background:#17191C;margin:0 0 10px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{position:absolute;left:58%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.map .pin span{background:var(--accent);color:var(--accent-ink);font:700 10.5px/1 var(--font);padding:6px 8px;border-radius:8px;white-space:nowrap}
+.map .pin i{width:2px;height:10px;background:var(--accent)}
+.map .pin b{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:-2px}
+
+/* carousel */
+.car{width:250px;max-width:100%;border-radius:18px;overflow:hidden;background:var(--in);position:relative}
+.car .trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.car .trk::-webkit-scrollbar{display:none}
+.car .sl{flex:none;width:100%;aspect-ratio:4/5;scroll-snap-align:start;position:relative;background:#1B1D20}
+.car .sl img{width:100%;height:100%;object-fit:cover;display:block}
+.car .tg{position:absolute;left:10px;top:10px;padding:5px 8px;border-radius:7px;background:rgba(10,11,13,.72);color:#fff;font:700 10.5px/1 var(--font);letter-spacing:.06em}
+.car .tg.a{background:var(--accent);color:var(--accent-ink)}
+.car .cnt{position:absolute;right:10px;top:10px;padding:5px 8px;border-radius:10px;background:rgba(10,11,13,.65);color:#fff;font:600 11px/1 var(--font)}
+.car .ar{position:absolute;top:calc(50% - 30px);width:30px;height:30px;border-radius:50%;border:0;background:rgba(243,242,238,.88);color:#111;display:grid;place-items:center;cursor:pointer}
+.car .ar svg{width:14px;height:14px}
+.car .ar.p{left:8px}.car .ar.n{right:8px}
+.car .ar[hidden]{display:none}
+.car .cp{padding:9px 12px 4px;font-size:13px;color:var(--text2);min-height:36px}
+.car .dots{display:flex;justify-content:center;gap:5px;padding:4px 0 10px}
+.car .dots i{width:6px;height:6px;border-radius:50%;background:#4A4E55}
+.car .dots i.on{background:var(--accent)}
+
+/* story reply */
+.sr{display:flex;flex-direction:column;align-items:flex-end}
+.sr .lb{font-size:11.5px;color:var(--muted);margin:0 6px 5px 0}
+.sr .th{position:relative;width:104px;height:176px;border-radius:14px;overflow:hidden;background:#1B1D20;margin-bottom:4px;border:1px solid var(--line)}
+.sr .th img{width:100%;height:100%;object-fit:cover}
+.sr .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.75))}
+.sr .th span{position:absolute;left:8px;right:8px;bottom:8px;z-index:1;color:#fff;font:700 10.5px/1.25 var(--font)}
+.sr .th .who2{position:absolute;left:7px;top:7px;z-index:1;display:flex;align-items:center;gap:5px;font:600 9.5px/1 var(--font);color:#fff}
+.sr .th .who2 em{width:16px;height:16px;border-radius:50%;background:var(--surface2);color:var(--accent);font:700 6.5px/16px var(--font);font-style:normal;text-align:center;outline:1.5px solid var(--accent)}
+
+/* typing */
+.typing .bub{display:flex;gap:4px;padding:13px 14px}
+.typing .bub i{width:7px;height:7px;border-radius:50%;background:#8B9097;animation:blink 1.1s infinite}
+.typing .bub i:nth-child(2){animation-delay:.18s}.typing .bub i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+
+/* ---------- bottom ---------- */
+.chips{flex:none;display:none;gap:8px;padding:8px 12px 2px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips.show{display:flex}
+.chips button{flex:none;height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--tint2);background:transparent;color:var(--text);
+  font:600 13.5px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background .15s}
+.chips button:hover{background:var(--tint)}
+.chips button.tap,.try button.tap,.qb .tap,.lead .acts button.tap{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+.bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px 12px}
+.field{flex:1;min-width:0;height:46px;border-radius:23px;background:var(--surface2);display:flex;align-items:center;padding:0 6px;gap:8px}
+.plus{width:34px;height:34px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.plus svg{width:18px;height:18px}
+.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:500 14.5px/1 var(--font)}
+.field input::placeholder{color:#6F747B}
+.send{height:34px;padding:0 10px;border:0;background:transparent;color:#6F747B;font:700 14px/1 var(--font);cursor:pointer;flex:none;border-radius:17px}
+.send.on{color:var(--accent)}
+.send.tap{background:var(--tint)}
+
+/* sheet */
+.sheet-bg{position:absolute;inset:0;z-index:15;background:rgba(0,0,0,.5);display:none}
+.sheet-bg.show{display:block;animation:fade .15s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:16;background:#17191C;border-radius:20px 20px 0 0;padding:8px 10px 14px;
+  transform:translateY(105%);transition:transform .25s ease,visibility 0s .25s;visibility:hidden}
+.sheet.show{transform:none;visibility:visible;transition:transform .25s ease}
+.sheet.try{border:0;margin:0}
+.sheet .grab{width:38px;height:4px;border-radius:2px;background:#3A3E44;margin:0 auto 10px}
+.sheet .tt{font:600 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:4px 10px 10px}
+
+/* post overlay */
+.post{position:absolute;inset:0;z-index:12;background:var(--bg);display:none;flex-direction:column}
+.post.show{display:flex;animation:slide .22s ease-out}
+@keyframes slide{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.post .scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.post .ph{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.post .ph .ava{width:32px;height:32px;font-size:10px}
+.post .ph b{display:block;font-size:13.5px;font-weight:700}
+.post .ph small{display:block;font-size:12px;color:var(--muted)}
+.post .img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#1B1D20}
+.post .acts{display:flex;gap:14px;padding:10px 12px 6px;color:var(--text)}
+.post .acts svg{width:24px;height:24px}
+.post .acts .sv{margin-left:auto}
+.post .likes{padding:0 12px;font-size:13.5px;font-weight:700}
+.post .capt{padding:4px 12px 0;font-size:13.5px;line-height:1.4}
+.post .cm{padding:8px 12px 0;font-size:13.5px;line-height:1.4;animation:pop .22s ease-out}
+.post .cm b{font-weight:700;margin-right:4px}
+.post .cm.rep{padding-left:40px}
+.post .cm .by{display:inline-block;font:700 9.5px/1 var(--font);padding:3px 5px;border-radius:5px;background:var(--tint);color:var(--accent);margin-left:6px;vertical-align:1px}
+.post .cm small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.post .cbar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.post .cbar .ava{width:30px;height:30px;font-size:11px}
+.post .cbar input{flex:1;min-width:0;height:40px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--text);padding:0 14px;font:500 14px/1 var(--font);outline:0}
+.post .cbar button{border:0;background:transparent;color:var(--accent);font:700 14px/1 var(--font);cursor:pointer;height:36px;padding:0 6px;border-radius:10px}
+.post .cbar button:disabled{color:var(--muted);cursor:default}
+.post .cbar button.tap{background:var(--tint)}
+
+/* ---------- master: leads ---------- */
+.leads{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 20px;scrollbar-width:thin;scrollbar-color:#2A2D32 transparent}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:end}
+.sum .l{font-size:12.5px;color:var(--text2)}
+.sum .big{font:600 36px/1 var(--font);color:var(--accent);letter-spacing:-.02em;margin-top:8px}
+.sum ul{list-style:none;margin:0;padding:0;font-size:12.5px;color:var(--text2);display:grid;gap:5px;text-align:right}
+.sum ul b{color:var(--text);font-weight:700}
+.sum .f{grid-column:1/-1;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.sum .f svg{width:13px;height:13px;color:var(--accent);flex:none}
+.lh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 4px 2px;font:600 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lead{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px;margin-top:10px}
+.lead.fresh{border-color:var(--accent);animation:pop .3s ease-out}
+.lead .top{display:flex;align-items:center;gap:10px}
+.lead .top .ava{width:38px;height:38px;font-size:13px}
+.lead .nm{flex:1;min-width:0}
+.lead .nm b{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead .nm small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead .tm{font-size:12px;color:var(--muted);align-self:flex-start}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.tag{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:11px;font:600 11.5px/1 var(--font);border:1px solid var(--line);color:var(--text2)}
+.tag svg{width:12px;height:12px}
+.st-new{background:var(--tint);border-color:var(--tint2);color:var(--accent)}
+.st-ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:color-mix(in srgb,var(--ok) 40%,transparent);color:var(--ok)}
+.st-no{background:color-mix(in srgb,var(--danger) 12%,transparent);border-color:color-mix(in srgb,var(--danger) 35%,transparent);color:var(--danger)}
+.lead .q{display:flex;gap:10px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:11px;background:var(--surface2);font-size:13px;color:var(--text2)}
+.lead .q img{width:28px;height:46px;border-radius:6px;object-fit:cover;flex:none}
+.lead .q small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.lead .q span{color:var(--text)}
+.lead .kv{margin-top:10px;font-size:13.3px}
+.lead .nt{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.lead .acts{display:grid;grid-template-columns:1.3fr 1fr auto;gap:6px;margin-top:12px}
+.lead .acts a,.lead .acts button{height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font:600 13px/1 var(--font);
+  display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;cursor:pointer;padding:0 10px}
+.lead .acts .ok{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.lead .acts svg{width:15px;height:15px}
+.lead .acts [aria-disabled="true"]{opacity:.4;pointer-events:none}
+.lead .done{margin-top:12px;font-size:12.5px;color:var(--text2);display:flex;gap:6px;align-items:center}
+.lead .done svg{width:14px;height:14px;color:var(--ok)}
+.lead .done.no svg{color:var(--danger)}
+
+/* toast */
+.toast{position:absolute;left:12px;right:12px;bottom:18px;z-index:30;background:#1F2226;border:1px solid #30343A;border-radius:12px;padding:11px 14px;
+  font-size:13.3px;display:flex;gap:10px;align-items:center;transform:translateY(16px);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.toast svg{width:16px;height:16px;color:var(--ok);flex:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:999px){.aside{display:none}}
+@media (max-width:520px){
+  .ribbon{font-size:11.5px;gap:3px 10px;padding:6px 12px}
+  .toolbar{padding:8px 10px;gap:8px;justify-content:space-between}
+  .seg button{padding:0 10px;font-size:12.5px}
+  .play{padding:0 12px;height:38px}
+  .play .long{display:none}.play .short{display:inline}
+  .stage{padding:0;gap:0;align-items:stretch}
+  .phone{width:100%;height:auto;min-height:0;border-radius:0;padding:0;border:0;background:none}
+  .screen{border-radius:0}
+  .sbar{display:none}
+}
+@media (max-width:360px){.seg button{padding:0 8px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html.noanim *{animation:none!important;transition:none!important}
+.aside h1{font-size:24px;line-height:1.2}
+.qb a.ghost,.qb button.ghost{color:var(--text2);font-weight:600}
+.hist{margin-top:10px;padding:8px 10px;border-radius:11px;background:var(--surface2);font-size:12.5px;color:var(--text2)}
+.hist div+div{margin-top:4px}
+.lead .reply{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.lead .reply button{min-height:38px;padding:8px 10px;border-radius:10px;border:1px solid var(--tint2);background:transparent;color:var(--text);font:600 12.5px/1.3 var(--font);text-align:left;cursor:pointer}
+.lead .reply button:hover{background:var(--tint)}
+.lead .svc{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.lead .svc button{height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font:600 13px/1 var(--font);cursor:pointer;text-align:left;padding:0 12px}
+.lead .svc button:hover{background:var(--tint)}
+.lead .acts{grid-template-columns:1.5fr 1fr}
+.lead .acts button{white-space:nowrap;font-size:12.5px}
+.demo-mark{display:inline-block;font:700 10px/1 var(--font);padding:3px 6px;border-radius:6px;background:var(--tint);color:var(--accent);margin-left:4px;vertical-align:1px}
+.bub i.muted{font-style:normal}
+.bub table.price{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 2px}
+.bub table.price td{padding:6px 0;border-top:1px solid rgba(255,255,255,.07)}
+.bub table.price td+td{text-align:right;font-weight:700;white-space:nowrap}
+.bub.card p{margin:0}
+</style>
+</head>
+<body>
+
+<div class="ribbon">
+  <span id="ribbonText">Демо-концепт ответов в директ · не официальный аккаунт ДОГМА · Дмитрий Гузерчук</span>
+  <a id="backLink" href="../" target="_top">← к предложению</a>
+</div>
+
+<div class="toolbar">
+  <div class="seg" role="tablist">
+    <button id="vClient" class="on" role="tab">Клиент<span class="badge" id="cBadge"></span></button>
+    <button id="vMaster" role="tab">Администратор<span class="badge" id="mBadge"></span></button>
+  </div>
+  <button class="play" id="play"></button>
+</div>
+
+<main class="stage">
+  <section class="aside">
+    <div class="kicker">Как работает директ</div>
+    <h1>«Сколько стоит окрашивание?» - ответ сразу</h1>
+    <ol>
+      <li><b>Цена «от-до»</b> по длине и технике</li>
+      <li><b>Калькулятор</b> на сайте - с густотой и уходом</li>
+      <li><b>Запись</b> кнопкой в dikidi</li>
+      <li><b>Сложное</b> - администратору с историей</li>
+    </ol>
+    <div class="hint">Нажмите «Смотреть сценарий» или пишите как клиент. Цены примерные.</div>
+  </section>
+
+  <div class="phone">
+    <div class="screen" id="screen">
+      <div class="sbar"><span id="sbTime">21:14</span><span class="ic">
+        <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#F3F2EE"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#F3F2EE"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#F3F2EE"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#F3F2EE"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="#8B8F96"/><rect x="2" y="2" width="11" height="8" rx="2" fill="#F3F2EE"/><rect x="22.6" y="4" width="1.6" height="4" rx=".8" fill="#8B8F96"/></svg>
+      </span></div>
+
+      <div class="pane" id="paneClient">
+        <div class="head">
+          <button class="icon-btn" aria-label="Назад" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="ava" id="hAva"></div>
+          <div class="who"><div class="n" id="hName"></div><div class="s" id="hSub"><i></i><span>в сети · отвечает сразу</span></div></div>
+          <a class="icon-btn" id="hCall" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4.5-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
+          <button class="icon-btn" id="restart" title="Начать переписку заново" aria-label="Начать заново"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="chats"><div class="log" id="log"></div></div>
+        <div class="chips" id="chips"></div>
+        <div class="bar">
+          <form class="field" id="form" autocomplete="off">
+            <input id="inp" placeholder="Сообщение…" enterkeyhint="send" style="padding-left:10px">
+            <button type="submit" class="send" id="sendBtn">Отправить</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pane" id="paneMaster" hidden>
+        <div class="head">
+          <div class="ava plain" id="mAva" style="margin-left:8px"></div>
+          <div class="who"><div class="n">Вопросы администратору</div><div class="s"><i></i><span>бот отвечает сам · сложное здесь</span></div></div>
+        </div>
+        <div class="leads" id="leads"></div>
+      </div>
+
+      <div class="toast" id="toast"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+'use strict';
+const B = window.BRAND, W = window.DG, P = window.DGPrice;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const Q = new URLSearchParams(location.search);
+if (Q.has('noanim')) document.documentElement.classList.add('noanim');
+class Cancel extends Error {}
+const ICO = {
+  bolt:'<svg viewBox="0 0 16 16"><path d="M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z" fill="currentColor"/></svg>',
+  ext:'<svg viewBox="0 0 12 12"><path d="M4 1.5h6.5V8M10.5 1.5L2 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  chat:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  chev:'<svg class="chev" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  check:'<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  q:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6M12 16.6v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+const ME = B.demo.client;
+const YC = W.booking.url, CUR = W.currency;
+const byId = (l, id) => W[l].find(x => x.id === id) || {};
+const calcUrl = p => B.links.calc + (p ? '?p=' + p : '') + '#calc';
+
+$('#hAva').textContent = B.initials; $('#mAva').textContent = B.initials;
+$('#hName').textContent = B.handle;
+$('#hCall').href = 'tel:' + B.phoneTel;
+$('#backLink').href = B.links.back;
+
+/* clock */
+let T = 0;
+const parseHM = s => { const [h, m] = s.split(':').map(Number); return h*3600 + m*60; };
+const fmt = t => { const m = Math.floor(t/60) % 1440; return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); };
+function tick(s){ T = (T + s) % 86400; $('#sbTime').textContent = fmt(T); }
+
+/* ================= thread ================= */
+const log = $('#log');
+const S = {epoch:0, typing:null, lastSide:null, lastRow:null, lastSep:-1, note:false};
+let view = 'client', HIST = [], lastLen = null, answered = 0;
+
+function scrollDown(){ log.scrollTop = log.scrollHeight; requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; }); }
+function sleep(ep, ms){ return new Promise((res, rej) => setTimeout(() => (S.epoch === ep ? res() : rej(new Cancel())), ms)); }
+function setSub(){
+  const s = $('#hSub');
+  if (S.typing){ s.classList.add('typing'); s.querySelector('span').textContent = 'печатает…'; }
+  else { s.classList.remove('typing'); s.querySelector('span').textContent = 'в сети · отвечает сразу'; }
+}
+function breakGroup(){ S.lastSide = null; S.lastRow = null; }
+function sep(label){ log.appendChild(el('div', 'sep', esc(label))); breakGroup(); }
+function maybeSep(){ if (S.lastSep < 0 || (T - S.lastSep + 86400) % 86400 >= 900){ sep(fmt(T)); S.lastSep = T; } }
+function addRow(side, inner, o){
+  o = o || {};
+  const row = el('div', 'row ' + side + (o.wide ? ' wide' : ''));
+  if (S.lastSide === side && S.lastRow && !o.from){ row.classList.add('cont'); S.lastRow.classList.add('has-next'); }
+  else row.classList.add('gap');
+  if (side === 'in') row.appendChild(el('div', 'ava mini', esc(B.initials)));
+  const col = el('div', 'col');
+  if (o.from) col.appendChild(el('div', 'from', o.from));
+  col.appendChild(inner); row.appendChild(col);
+  log.appendChild(row);
+  S.lastSide = side; S.lastRow = row; scrollDown();
+  return row;
+}
+function showTyping(){
+  if (S.typing) return;
+  const row = el('div', 'row in gap typing');
+  row.appendChild(el('div', 'ava mini', esc(B.initials)));
+  row.appendChild(el('div', 'bub', '<i></i><i></i><i></i>'));
+  log.appendChild(row); S.typing = row; setSub(); scrollDown();
+}
+function hideTyping(){ if (S.typing){ S.typing.remove(); S.typing = null; setSub(); } }
+
+/* bot message: {html, card, buttons:[{t,href}|{t,go}], quick:[{t,go}], from} */
+function renderIn(m){
+  const inner = el('div', 'bub' + (m.card ? ' card' : ''), m.html || '');
+  if (m.buttons){
+    const qb = el('div', 'qb');
+    m.buttons.forEach(b => {
+      let a;
+      if (b.href){ a = el('a', '', esc(b.t) + ICO.ext); a.href = b.href; a.target = /^https?:/.test(b.href) ? '_blank' : '_top'; a.rel = 'noopener'; }
+      else { a = el('button', 'ghost', esc(b.t)); a.onclick = () => act(b.go, b.t); }
+      a.dataset.label = b.t; qb.appendChild(a);
+    });
+    inner.appendChild(qb);
+  }
+  return addRow('in', inner, {wide: m.card, from: m.from});
+}
+async function say(ep, m, wait){
+  showTyping();
+  const len = (m.html || '').replace(/<[^>]+>/g, '').length;
+  const ms = wait != null ? wait : Math.min(1600, 600 + len * 5);
+  try { await sleep(ep, ms); } finally { hideTyping(); }
+  const first = S.note; S.note = false;
+  const secs = Math.max(2, Math.round(ms / 1000) + 1);
+  tick(first ? secs : 1); maybeSep();
+  const row = renderIn(m);
+  if (first && !m.from) row.querySelector('.col').appendChild(el('div', 'note', ICO.bolt + 'ответ за <b>' + secs + ' сек</b> · ' + fmt(T)));
+  HIST.push(['🤖', (m.html || '').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '')]);
+  setChips(m.quick || mainQuick());
+  scrollDown();
+  await sleep(ep, 220);
+  return row;
+}
+function userSays(text){
+  tick(6 + Math.floor(Math.random() * 9)); maybeSep();
+  HIST.push(['👤', text]);
+  return addRow('out', el('div', 'bub', esc(text)));
+}
+function act(fn, echo){
+  S.epoch++; hideTyping(); setChips(null);
+  const ep = S.epoch;
+  if (echo) userSays(echo);
+  S.note = !!echo;
+  log.querySelector('.try')?.remove();
+  Promise.resolve().then(() => fn(ep)).catch(e => { if (!(e instanceof Cancel)) console.error(e); });
+}
+function setChips(list){
+  const c = $('#chips'); c.innerHTML = '';
+  c._list = list;
+  if (!list || !list.length || view !== 'client'){ c.classList.remove('show'); return; }
+  list.forEach(q => {
+    const b = el('button', '', esc(q.t)); b.dataset.label = q.t;
+    b.onclick = () => act(q.go, q.echo === false ? null : (q.echo || q.t));
+    c.appendChild(b);
+  });
+  c.classList.add('show'); c.scrollLeft = 0;
+}
+
+/* ================= bot logic: same price rules as the site calculator and the Telegram bot ================= */
+const bookBtn = t => ({t: t || 'Записаться в dikidi', href: YC});
+const LQ = () => W.lengths.map(l => ({t:l.name, go: e => colorPrice(e, l.id)}));
+const mainQuick = () => [{t:'До лопаток', go: e => colorPrice(e, 'blades')}, {t:'Оплата картой?', go:payment}, {t:'Где вы?', go:address}, {t:'Администратору', go: ep => handoff(ep, 'Хочу уточнить у администратора')}];
+const has = (t, keys) => keys.some(k => t.includes(k));
+const norm = t => ' ' + String(t || '').toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim() + ' ';
+function lengthOf(t){
+  if (has(t, ['лопат'])) return has(t, ['ниже']) ? 'below' : 'blades';
+  if (has(t, ['плеч', 'каре'])) return 'shoulders';
+  if (has(t, ['коротк'])) return 'short';
+  if (has(t, ['длинн', 'ниже', 'поясн'])) return 'below';
+  return null;
+}
+function techOf(t){
+  if (has(t, ['корн'])) return 'roots';
+  if (has(t, ['мелир'])) return 'highlights';
+  if (has(t, ['балаяж', 'шатуш', 'airtouch', 'эйртач', 'сложн', 'омбре'])) return 'complex';
+  if (has(t, ['однотон', 'в один тон'])) return 'one';
+  return null;
+}
+async function colorPrice(ep, len, tech){
+  lastLen = len; answered++;
+  const rows = W.techniques.filter(t => !tech || t.id === tech).map(t => {
+    const q = P.quote(W, len, 'normal', t.id, []);
+    return '<tr><td>' + esc(t.name) + '</td><td>' + esc(q.min + '-' + q.max + ' ' + CUR) + '</td></tr>';
+  }).join('');
+  const care = byId('extras', 'care').price[len], ton = byId('extras', 'toning').price[len];
+  await say(ep, {card:true, html:'<p>' + esc(B.text.hello) + 'Окрашивание, <b>' + esc(byId('lengths', len).name.toLowerCase()) + '</b>, примерно:</p><table class="price">' + rows + '</table>' +
+    '<p class="ft">Уход +' + care[0] + '-' + care[1] + ', тонирование +' + ton[0] + '-' + ton[1] + ' ' + CUR + '. ' + esc(W.price_note) + '</p>',
+    buttons:[{t:'Рассчитать точнее', href:calcUrl(P.encode(len, 'normal', tech || 'one', []))}, bookBtn()]});
+}
+async function askLength(ep){
+  await say(ep, {html:'Посчитаю окрашивание 🎨 Какая длина волос?', quick: LQ()}, 700);
+}
+async function payment(ep){
+  answered++;
+  await say(ep, {html:'💳 Оплата: ' + esc(W.payment.methods.join(', ').toLowerCase()) + '. Если что-то изменится в день записи - предупредим заранее в Telegram.', buttons:[{t:'Бот салона в Telegram', href:B.links.bot}, bookBtn()]});
+}
+async function address(ep){
+  answered++;
+  await say(ep, {card:true, html:'<p>📍 ' + esc(B.address) + '</p><p class="ft">' + esc(W.business.phone) + ' - администратор</p>', buttons:[{t:'Google Карты', href:W.business.maps.google}, bookBtn()]});
+}
+async function booking(ep){
+  answered++;
+  await say(ep, {html:'Свободное время и мастера - сразу в онлайн-записи 👇', buttons:[bookBtn('Выбрать время в dikidi')]});
+}
+async function otherPrices(ep){
+  answered++;
+  const rows = W.services.map(g => g.items[0]).map(i => '<tr><td>' + esc(i.name) + '</td><td>' + esc(i.price[0] + '-' + i.price[1] + ' ' + CUR) + '</td></tr>').join('');
+  await say(ep, {card:true, html:'<p>Примерно:</p><table class="price">' + rows + '</table>', buttons:[{t:'Все цены на сайте', href:B.links.calc.replace('#calc', '')}, bookBtn()]});
+}
+async function respond(ep, text){
+  const t = norm(text);
+  const len = lengthOf(t), tech = techOf(t);
+  if (has(t, ['окраш', 'покрас', 'цвет', 'мелир', 'корн', 'балаяж', 'шатуш', 'тонир', 'airtouch'])){
+    if (len) return colorPrice(ep, len, tech);
+    return askLength(ep);
+  }
+  if (len) return colorPrice(ep, len, tech);
+  if (has(t, ['карт', 'оплат', 'налич', 'терминал', 'перевод'])) return payment(ep);
+  if (has(t, [' где ', 'адрес', 'добрат', 'находит'])) return address(ep);
+  if (has(t, ['запис', 'окн', 'свобод', 'время'])) return booking(ep);
+  if (has(t, ['стрижк', 'маникюр', 'борода', 'бород'])) return otherPrices(ep);
+  if (has(t, ['стоит', 'цена', 'цену', 'прайс', 'сколько'])) return askLength(ep);
+  if (has(t, [' привет', ' здравств', ' добрый'])) return say(ep, {html:'Здравствуйте! Подскажу цену окрашивания, адрес и запись ✂️', quick: LQ()});
+  return handoff(ep, text);
+}
+
+/* ================= admin: questions the bot handed over ================= */
+const leads = [];
+let unreadM = 0, unreadC = 0;
+async function handoff(ep, question){
+  await say(ep, {html:'Передаю администратору - ответ придёт сюда.', buttons:[bookBtn()]});
+  const l = {id: leads.length + 1, q: question, at: fmt(T), hist: HIST.slice(-6), state:'new'};
+  leads.unshift(l); renderLeads(l.id); bumpMaster();
+}
+function renderLeads(freshId){
+  const box = $('#leads');
+  box.innerHTML = '<div class="sum"><div><div class="l">«Сколько стоит?» сегодня (демо)</div><div class="big">' + (B.stats.answered + answered) + '</div></div>' +
+    '<ul><li>бот ответил сам: <b>' + (B.stats.answered + answered) + '</b></li><li>передано вам: <b>' + (B.stats.handed + leads.length) + '</b></li></ul>' +
+    '<div class="f">' + ICO.bolt + 'Цену окрашивания бот даёт сам, кнопкой ведёт в dikidi</div></div>' +
+    '<div class="lh"><span>Ждут ответа</span><span>' + leads.filter(l => l.state === 'new').length + '</span></div>';
+  if (!leads.length) box.insertAdjacentHTML('beforeend', '<div class="lead"><div class="nt">Пока пусто. Задайте в директе нестандартный вопрос, например «' + esc(B.hard) + '»</div></div>');
+  leads.forEach(l => box.appendChild(leadCard(l, l.id === freshId)));
+}
+function leadCard(l, fresh){
+  const c = el('div', 'lead' + (fresh ? ' fresh' : ''));
+  const st = {new:['Ждёт ответа','st-new'], ans:['Отвечено','st-ok']}[l.state];
+  c.innerHTML = '<div class="top"><div class="ava cl">' + esc(ME.initials) + '</div><div class="nm"><b>' + esc(ME.name) + '</b><small>@' + esc(ME.handle) + '</small></div><div class="tm">' + l.at + '</div></div>' +
+    '<div class="tags"><span class="tag">' + ICO.chat + 'директ</span><span class="tag ' + st[1] + '">' + st[0] + '</span></div>' +
+    '<div class="q"><div><small>Вопрос</small><span>«' + esc(l.q) + '»</span></div></div>' +
+    '<div class="hist">' + l.hist.map(([w, t]) => '<div>' + w + ' ' + esc(t.slice(0, 110)) + '</div>').join('') + '</div>';
+  if (l.state === 'new'){
+    const r = el('div', 'reply');
+    B.replies.forEach(t => { const b = el('button', '', esc(t)); b.dataset.label = t; b.onclick = () => adminReply(l, t); r.appendChild(b); });
+    c.appendChild(r);
+  }
+  return c;
+}
+function adminReply(l, text){
+  l.state = 'ans'; renderLeads(); toast('Ответ отправлен в директ');
+  act(async ep => { await say(ep, {from:'<b>Администратор</b>', html:esc(text), buttons:[bookBtn()]}, 400); }, null);
+  bumpClient();
+}
+let toastT;
+function toast(t){ const x = $('#toast'); x.querySelector('span').textContent = t; x.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => x.classList.remove('show'), 2400); }
+function bumpMaster(){ if (view !== 'master'){ unreadM++; const b = $('#mBadge'); b.textContent = unreadM; b.classList.add('show'); } }
+function bumpClient(){ if (view !== 'client'){ unreadC++; const b = $('#cBadge'); b.textContent = unreadC; b.classList.add('show'); } }
+
+/* ================= intro, input, views ================= */
+function intro(){
+  log.innerHTML = '';
+  log.appendChild(el('div', 'prof', '<div class="ava">' + esc(B.initials) + '</div><h2>' + esc(B.name) + '</h2>' +
+    '<div class="h">' + esc(B.handle) + ' · ' + esc(B.category) + '</div><div class="m">' + esc(B.rating) + '<br>' + esc(B.address) + '</div>' +
+    '<button class="vp" tabindex="-1">Смотреть профиль</button>'));
+  const tr = el('div', 'try', '<div class="tt">Демо: напишите как клиент <span class="demo-mark">демо</span></div>');
+  B.quick.concat([B.hard]).forEach(q => {
+    const b = el('button', '', '<span class="ib">' + ICO.q + '</span><span><b>' + esc(q) + '</b></span>' + ICO.chev);
+    b.dataset.label = q; b.onclick = () => ask(q); tr.appendChild(b);
+  });
+  log.appendChild(tr);
+}
+function ask(text){ act(ep => respond(ep, text), text); }
+function resetClient(){
+  S.epoch++; hideTyping(); S.lastSep = -1; breakGroup(); HIST = []; lastLen = null; answered = 0;
+  T = parseHM(B.demo.start); tick(0);
+  intro(); setChips(null);
+}
+function resetMaster(){ leads.length = 0; unreadM = 0; $('#mBadge').classList.remove('show'); renderLeads(); }
+$('#restart').onclick = () => { stopAuto(); resetClient(); resetMaster(); };
+const inp = $('#inp');
+function syncSend(){ $('#sendBtn').classList.toggle('on', inp.value.trim().length > 0); }
+inp.addEventListener('input', syncSend);
+function submit(){ const v = inp.value.trim(); if (!v) return; inp.value = ''; syncSend(); ask(v); }
+$('#form').addEventListener('submit', e => { e.preventDefault(); stopAuto(); submit(); });
+
+function setView(v){
+  view = v;
+  $('#vClient').classList.toggle('on', v === 'client'); $('#vMaster').classList.toggle('on', v === 'master');
+  $('#paneClient').hidden = v !== 'client'; $('#paneMaster').hidden = v !== 'master';
+  if (v === 'master'){ unreadM = 0; $('#mBadge').classList.remove('show'); renderLeads(); }
+  else { unreadC = 0; $('#cBadge').classList.remove('show'); setChips($('#chips')._list); scrollDown(); }
+}
+$('#vClient').onclick = () => { stopAuto(); setView('client'); };
+$('#vMaster').onclick = () => { stopAuto(); setView('master'); };
+
+/* ================= autoplay ================= */
+const auto = {on:false, tok:0};
+function setPlay(){
+  const b = $('#play'); b.classList.toggle('stop', auto.on);
+  b.innerHTML = auto.on
+    ? '<svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.5" fill="currentColor"/></svg><span class="long">Остановить</span><span class="short">Стоп</span>'
+    : '<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg><span class="long">Смотреть сценарий</span><span class="short">Сценарий</span>';
+}
+function stopAuto(){ if (!auto.on) return; auto.on = false; auto.tok++; setPlay(); }
+$('#play').onclick = () => auto.on ? stopAuto() : runAuto();
+$('#screen').addEventListener('pointerdown', e => { if (e.isTrusted && auto.on) stopAuto(); }, true);
+function aw(tok, ms){ return new Promise((res, rej) => setTimeout(() => (auto.tok === tok ? res() : rej(new Cancel())), ms)); }
+async function waitFor(tok, fn, timeout){
+  const t0 = Date.now();
+  for (;;){ const r = fn(); if (r) return r; if (Date.now() - t0 > (timeout || 20000)) throw new Cancel(); await aw(tok, 150); }
+}
+async function tap(tok, btn, pause){
+  btn.scrollIntoView({block:'nearest'});
+  await aw(tok, pause || 900);
+  btn.classList.add('tap'); await aw(tok, 360); btn.classList.remove('tap');
+  btn.click();
+}
+async function typeIn(tok, text){
+  for (let i = 1; i <= text.length; i++){ inp.value = text.slice(0, i); syncSend(); await aw(tok, 32); }
+  await aw(tok, 380);
+  $('#sendBtn').classList.add('tap'); await aw(tok, 200); $('#sendBtn').classList.remove('tap'); submit();
+}
+const idle = () => !S.typing && $('#chips').classList.contains('show');
+const chipBtn = label => [...document.querySelectorAll('#chips button')].find(b => b.dataset.label === label);
+async function runAuto(){
+  auto.on = true; const tok = ++auto.tok; setPlay();
+  try {
+    setView('client'); resetClient(); resetMaster();
+    await aw(tok, 900);
+    await typeIn(tok, B.quick[0]);
+    await aw(tok, 400); await waitFor(tok, idle); await aw(tok, 3600);
+    await tap(tok, await waitFor(tok, () => chipBtn('До лопаток')), 900);
+    await aw(tok, 400); await waitFor(tok, idle); await aw(tok, 2400);
+    await tap(tok, await waitFor(tok, () => chipBtn('Оплата картой?')), 900);
+    await aw(tok, 400); await waitFor(tok, idle); await aw(tok, 2200);
+    await typeIn(tok, B.hard);
+    await aw(tok, 400); await waitFor(tok, idle); await aw(tok, 1600);
+    setView('master'); await aw(tok, 1500);
+    await tap(tok, await waitFor(tok, () => $('#leads .reply button')), 1600);
+    await aw(tok, 900);
+    setView('client'); await aw(tok, 3500);
+  } catch (e) { if (!(e instanceof Cancel)) console.error(e); }
+  if (auto.tok === tok){ auto.on = false; setPlay(); }
+}
+
+/* ================= boot ================= */
+setPlay(); resetClient(); renderLeads(); setView('client');
+if (Q.has('auto')) setTimeout(runAuto, 400);
+})();
+</script>
+</body>
+</html>

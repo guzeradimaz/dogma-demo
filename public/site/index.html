@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ДОГМА - стрижки, окрашивание, маникюр на Партизанском (демо-концепт)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="ДОГМА, салон-барбершоп в Минске, Партизанский пр-т 41. Калькулятор окрашивания с ценой «от-до», запись в dikidi. Демо-концепт сайта.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ДОГМА - стрижки, окрашивание, маникюр">
+<meta property="og:description" content="Демо-концепт сайта: цена окрашивания «от-до» за 20 секунд и запись в dikidi.">
+<meta property="og:image" content="https://guzerchuk.site/demo/dogma/img/og.jpg">
+<meta property="og:url" content="https://guzerchuk.site/demo/dogma/site/">
+<meta name="theme-color" content="#111213">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23E3C28C'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%231B1508' font-family='Arial' font-weight='700'%3E%D0%94%3C/text%3E%3C/svg%3E">
+<script src="../data/data.js"></script>
+<script src="../shared/pricing.js"></script>
+<script>
+  // Ссылки сайта. BOOKING_URL и цены - из bot/config.json (data/data.js).
+  // BOT_URL - Telegram-бот салона; в продакшене: "https://t.me/<имя_бота>?start=" + payload.
+  const BOOKING_URL = window.DG.booking.url;
+  const BOT_URL = p => "../bot/?p=" + encodeURIComponent(p);
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 16px/1.5 var(--font);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;letter-spacing:.005em;line-height:1.05;text-transform:uppercase}
+h2{font-size:34px;margin-bottom:6px}
+.sub{color:var(--text2);font-size:15px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.btn{transition:background .15s,border-color .15s}
+.btn:hover{background:var(--accent-2)}
+.btn.ghost:hover{background:var(--surface);border-color:var(--accent)}
+.btn svg{width:19px;height:19px;flex:none}
+.ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kick{font:600 12px/1 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:block}
+
+/* demo ribbon */
+.demo{background:var(--accent);color:var(--accent-ink);font-size:12.5px;text-align:center;padding:7px var(--pad);font-weight:500}
+.demo b{display:inline-block;background:var(--accent-ink);color:var(--accent);border-radius:5px;padding:2px 7px;margin-right:6px;font-weight:700}
+.demo a{color:var(--accent-ink);font-weight:700}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(17,18,19,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 26px/1 var(--font-head);letter-spacing:.08em}
+.logo i{width:8px;height:26px;background:var(--accent);border-radius:1px}
+nav{display:none;gap:22px;font-size:14px;font-weight:600;color:var(--text2)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent)}
+.bar .btn{width:auto;height:40px;padding:0 16px;font-size:14px}
+
+/* hero */
+.hero{padding:0;position:relative;overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;background:url(../img/barber.jpg) 60% 35%/cover no-repeat}
+.hero .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,18,19,.35) 0%,rgba(17,18,19,.75) 45%,var(--bg) 96%)}
+.hero .wrap{position:relative;min-height:540px;display:flex;flex-direction:column;justify-content:flex-end;padding-top:110px;padding-bottom:32px}
+.badge{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;background:rgba(24,25,27,.85);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--text2)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:46px;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .acts{display:grid;gap:10px;margin-top:20px;max-width:520px}
+.rate{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--text2)}
+.rate b{color:var(--text)}
+.rate svg{width:16px;height:16px;fill:var(--accent)}
+.ex{position:absolute;right:var(--pad);top:14px;font-size:11px;font-weight:600;background:rgba(17,18,19,.72);color:var(--text2);padding:3px 8px;border-radius:5px}
+
+/* price cards */
+.cards{display:grid;gap:12px;margin-top:20px}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pc .ph{height:150px;background-size:cover;background-position:center;border-bottom:1px solid var(--line);position:relative}
+.pc .ph span{position:absolute;left:10px;top:10px;font-size:11px;font-weight:600;background:rgba(17,18,19,.75);color:var(--text2);padding:3px 8px;border-radius:5px}
+.pc .bd{padding:16px}
+.pc h3{font-size:24px;margin-bottom:6px}
+.pl{list-style:none}
+.pl li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.pl li b{white-space:nowrap;font-weight:600}
+.pnote{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* calculator */
+#calc{background:var(--surface);border-top:1px solid var(--line)}
+.calc{display:grid;gap:14px;margin-top:20px}
+.calc>*{min-width:0}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.fl{font:600 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
+.fl em{font-style:normal;letter-spacing:0;text-transform:none;color:var(--text2);font-weight:500}
+.fl ~ .fl{margin-top:22px}
+.seg{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px}
+.seg.c4{grid-template-columns:repeat(4,1fr)}
+.seg.c3{grid-template-columns:repeat(3,1fr)}
+.seg button{min-height:48px;border:0;border-radius:7px;background:transparent;cursor:pointer;font-weight:600;font-size:13.5px;padding:4px 2px;line-height:1.15}
+.seg button small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.seg button.on small{color:rgba(27,21,8,.7)}
+.techs{display:grid;gap:8px}
+.tech{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:center;min-height:62px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);cursor:pointer;text-align:left}
+.tech i{width:20px;height:20px;border-radius:50%;border:2px solid #4A4D52}
+.tech.on{border-color:var(--accent);background:#221F19}
+.tech.on i{border:6px solid var(--accent)}
+.tech b{display:block;font-size:15.5px}
+.tech small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}
+.tech span.p{font-weight:700;font-size:14px;white-space:nowrap}
+.ex-row{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:center;min-height:56px;padding:8px 14px;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;margin-top:8px;background:var(--surface)}
+.ex-row i{width:20px;height:20px;border-radius:4px;border:2px solid #4A4D52}
+.ex-row.on{border-color:var(--accent);background:#221F19}
+.ex-row.on i{border:0;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.3' fill='none' stroke='%231B1508' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.ex-row b{display:block;font-size:15px}
+.ex-row small{display:block;color:var(--muted);font-size:12.5px}
+.ex-row span.p{font-weight:700;font-size:14px;white-space:nowrap}
+
+.result{background:var(--bg);border:1px solid var(--accent);border-radius:var(--r);padding:18px 16px 16px}
+.result .who{font-size:14px;color:var(--text2);font-weight:600}
+.result .big{margin:6px 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.result .big b{font:700 44px/1 var(--font-head);color:var(--accent);letter-spacing:.01em;text-transform:uppercase}
+.result .big span{font-size:12px;font-weight:600;border:1px solid var(--line);color:var(--text2);border-radius:5px;padding:3px 8px}
+.result .lines{list-style:none;margin:12px 0 0;font-size:14px}
+.result .lines li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.result .lines li b{white-space:nowrap}
+.result h3{font:600 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.result .inc{list-style:none;font-size:14px;display:grid;gap:4px}
+.result .inc li::before{content:"✓";color:var(--accent);margin-right:8px;font-weight:700}
+.result .honest{margin-top:14px;padding:12px;border-radius:8px;background:#221F19;border:1px solid #4A4130;font-size:14px;display:flex;gap:10px}
+.result .honest svg{width:20px;height:20px;color:var(--accent);flex:none;margin-top:1px}
+.result .acts{display:grid;gap:8px;margin-top:16px}
+.result .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.result .two .btn{font-size:13.5px;padding:0 6px}
+.result .why{list-style:none;font-size:13px;color:var(--muted);display:grid;gap:3px;margin-top:14px}
+.result .why li::before{content:"•";margin-right:8px}
+
+/* masters / works */
+.grid3{display:grid;grid-template-columns:1fr;gap:10px;margin-top:20px}
+.mst{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.mst .av{width:64px;height:64px;border-radius:8px;border:1px dashed #4A4D52;display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center;line-height:1.2}
+.mst b{display:block;font-size:16px}
+.mst span{color:var(--text2);font-size:13.5px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.gal figure{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:var(--surface2)}
+.gal img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15)}
+.gal figcaption{position:absolute;left:8px;right:8px;bottom:8px;font-size:11.5px;font-weight:600;background:rgba(17,18,19,.78);color:var(--text);padding:4px 8px;border-radius:5px;line-height:1.25}
+.gal .ph{border:1px dashed #4A4D52;background:var(--surface);display:grid;place-items:center;text-align:center;padding:12px;color:var(--text2);font-size:13px;font-weight:600}
+.gal .ph svg{width:28px;height:28px;color:var(--accent);margin:0 auto 6px}
+.row-acts{display:grid;gap:10px;margin-top:16px;max-width:520px}
+
+/* reviews */
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-top:20px;display:grid;gap:14px}
+.rev .big{display:flex;align-items:baseline;gap:12px}
+.rev .big b{font:700 56px/1 var(--font-head);color:var(--accent)}
+.rev .big span{color:var(--text2);font-size:14px}
+
+/* contacts */
+.ct{display:grid;gap:14px;margin-top:20px}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--surface2);height:300px}
+.map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.6) invert(.9) hue-rotate(180deg)}
+.cl{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 16px}
+.cl a,.cl div{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;font-size:15px;font-weight:600}
+.cl > :first-child{border-top:0}
+.cl svg{width:20px;height:20px;color:var(--accent);flex:none}
+.cl small{display:block;color:var(--muted);font-size:12.5px;font-weight:500}
+
+footer{padding:24px 0 96px;font-size:12.5px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+footer a{color:var(--text2)}
+
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(17,18,19,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:14px;font-weight:600;padding:10px 14px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;white-space:nowrap}
+.toast.show{opacity:1}
+
+@media (min-width:760px){
+  :root{--pad:28px}
+  h2{font-size:46px}
+  nav{display:flex}
+  .hero .wrap{min-height:620px;padding-bottom:56px}
+  .hero .bgimg::after{background:linear-gradient(90deg,rgba(17,18,19,.92) 0%,rgba(17,18,19,.55) 55%,rgba(17,18,19,.25) 100%),linear-gradient(180deg,transparent 70%,var(--bg) 100%)}
+  .hero h1{font-size:72px;max-width:760px}
+  .hero .acts,.row-acts{grid-template-columns:auto auto;justify-content:start}
+  .hero .acts .btn,.row-acts .btn{width:auto;padding:0 26px}
+  section{padding:68px 0}
+  .cards{grid-template-columns:1fr 1fr}
+  .cards.c3{grid-template-columns:repeat(3,1fr)}
+  .calc{grid-template-columns:1.2fr 1fr;align-items:start;gap:18px}
+  .panel{padding:22px}
+  .result{position:sticky;top:76px;padding:24px 22px 20px}
+  .result .big b{font-size:52px}
+  .techs{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .ct{grid-template-columns:1.4fr 1fr}
+  .map{height:100%;min-height:340px}
+  .rev{grid-template-columns:auto 1fr auto;align-items:center}
+  .stick{display:none}
+  footer{padding-bottom:28px}
+}
+@media (min-width:1000px){.gal{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:360px){.hero h1{font-size:38px}.seg button{font-size:12px}}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Демо-версия</b>демо-концепт, не официальный сайт · <a href="../" target="_top">к предложению</a></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i></i>ДОГМА</a>
+    <nav><a href="#cuts">Стрижки</a><a href="#calc">Окрашивание</a><a href="#nails">Маникюр</a><a href="#team">Мастера</a><a href="#contacts">Контакты</a></nav>
+    <a class="btn js-book" href="https://dikidi.ru/1424642" target="_blank" rel="noopener">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="bgimg" role="img" aria-label="Барбер за работой (фото-пример)"></div>
+  <span class="ex">фото-пример</span>
+  <div class="wrap">
+    <span class="badge"><i></i>Демо-версия сайта</span>
+    <h1>Стрижки, окрашивание, <em>маникюр</em></h1>
+    <p class="sub">Партизанский пр-т 41. Цена окрашивания - заранее, до визита.</p>
+    <div class="acts">
+      <a class="btn" href="#calc"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5c3 4 5.5 7.2 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 10.7 9 7.5 12 3.5z"/></svg>Рассчитать окрашивание</a>
+      <a class="btn ghost js-book" href="https://dikidi.ru/1424642" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Записаться в dikidi</a>
+    </div>
+    <div class="rate"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span><b>4.5</b> · 68 отзывов в Google</span></div>
+  </div>
+</section>
+
+<section id="cuts">
+  <div class="wrap">
+    <span class="kick">01 · стрижки</span>
+    <h2>Мужские и женские</h2>
+    <p class="sub">Цены примерные (демо).</p>
+    <div class="cards" id="cutCards"></div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <span class="kick">02 · окрашивание</span>
+    <h2>Сколько стоит окрашивание</h2>
+    <p class="sub">Цена «от-до» и что в неё входит. Без сюрпризов на кассе.</p>
+    <div class="calc">
+      <div class="panel">
+        <div class="fl">Длина</div>
+        <div class="seg c4" id="lengths"></div>
+        <div class="fl">Густота <em id="densHint"></em></div>
+        <div class="seg c3" id="densities"></div>
+        <div class="fl">Техника</div>
+        <div class="techs" id="techs"></div>
+        <div class="fl">Дополнительно</div>
+        <div id="extras"></div>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="nails">
+  <div class="wrap">
+    <span class="kick">03 · маникюр</span>
+    <h2>Маникюр</h2>
+    <p class="sub">Цены примерные (демо).</p>
+    <div class="cards" id="nailCards"></div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <span class="kick">04 · мастера</span>
+    <h2>Мастера</h2>
+    <p class="sub">Здесь будут фото и имена мастеров из dikidi.</p>
+    <div class="grid3" id="masters"></div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <span class="kick">05 · работы</span>
+    <h2>Работы</h2>
+    <p class="sub">Сюда - работы из Instagram и Google (308 фото).</p>
+    <div class="gal">
+      <figure><img src="../img/blonde.jpg" alt="Мелирование (фото-пример)" loading="lazy" style="object-position:50% 30%"><figcaption>сюда - работа из Instagram</figcaption></figure>
+      <figure><img src="../img/barber.jpg" alt="Мужская стрижка (фото-пример)" loading="lazy" style="object-position:40% 50%"><figcaption>сюда - работа из Instagram</figcaption></figure>
+      <figure><img src="../img/streaks.jpg" alt="Пряди на тёмных волосах (фото-пример)" loading="lazy" style="object-position:50% 30%"><figcaption>сюда - работа из Google</figcaption></figure>
+      <figure><img src="../img/manicure.jpg" alt="Маникюр (фото-пример)" loading="lazy" style="object-position:55% 50%"><figcaption>сюда - работа из Instagram</figcaption></figure>
+      <figure class="ph"><div><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></svg>сюда - фото из Instagram</div></figure>
+      <figure class="ph"><div><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.7"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>сюда - фото из Google</div></figure>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <span class="kick">06 · отзывы</span>
+    <h2>Отзывы</h2>
+    <div class="rev">
+      <div class="big"><b>4.5</b><span>68 отзывов,<br>308 фото</span></div>
+      <p class="sub">Все отзывы - в Google Картах.</p>
+      <a class="btn ghost js-gmaps" href="#" target="_blank" rel="noopener">Читать в Google</a>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <span class="kick">07 · контакты</span>
+    <h2>Контакты</h2>
+    <p class="sub">Минск, Партизанский пр-т 41.</p>
+    <div class="ct">
+      <div class="map"><iframe title="Карта: ДОГМА, Партизанский пр-т 41" loading="lazy" src="https://www.google.com/maps?q=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D0%9F%D0%B0%D1%80%D1%82%D0%B8%D0%B7%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2041&amp;z=16&amp;output=embed"></iframe></div>
+      <div class="cl">
+        <a href="tel:+375296651520"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4.5-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg><span>+375 29 665-15-20<small>администратор</small></span></a>
+        <div><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 14.5h3"/></svg><span id="payLine">Оплата<small>способы оплаты</small></span></div>
+        <a class="js-gmaps" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Маршрут<small>Google Карты</small></span></a>
+        <a class="js-book" href="https://dikidi.ru/1424642" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Онлайн-запись<small>dikidi: мастер и время</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Демо-концепт, не официальный сайт · Дмитрий Гузерчук · <a href="https://guzerchuk.site" target="_blank" rel="noopener">guzerchuk.site</a></span>
+    <span>Фото: Wikimedia Commons, <a href="../img/CREDITS.txt" target="_blank" rel="noopener">авторы и лицензии</a></span>
+  </div>
+</footer>
+
+<div class="stick">
+  <a class="btn js-book" href="https://dikidi.ru/1424642" target="_blank" rel="noopener">Записаться</a>
+  <a class="btn ghost" href="#calc">Окрашивание</a>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+const D = window.DG, P = window.DGPrice, $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cur = D.currency;
+const range = (a, z) => a === z ? a + ' ' + cur : a + '-' + z + ' ' + cur;
+
+document.querySelectorAll('.js-book').forEach(a => { a.href = BOOKING_URL; });
+document.querySelectorAll('.js-gmaps').forEach(a => { a.href = D.business.maps.google; });
+$('#payLine').innerHTML = esc(D.payment.methods.join(', ')) + '<small>способы оплаты (демо, уточняется)</small>';
+
+/* price cards */
+const PH = {men:['barber.jpg', '50% 40%'], women:['women.jpg', '50% 30%'], nails:['manicure.jpg', '55% 50%']};
+function card(g){
+  const [img, pos] = PH[g.id];
+  return '<article class="pc"><div class="ph" style="background-image:url(../img/' + img + ');background-position:' + pos + '"><span>фото-пример</span></div><div class="bd"><h3>' + esc(g.group) + '</h3><ul class="pl">' +
+    g.items.map(i => '<li><span>' + esc(i.name) + '</span><b>' + esc(range(i.price[0], i.price[1])) + '</b></li>').join('') +
+    '</ul><a class="btn ghost js-book" style="margin-top:14px" href="' + esc(BOOKING_URL) + '" target="_blank" rel="noopener">Записаться в dikidi</a></div></article>';
+}
+$('#cutCards').innerHTML = D.services.filter(g => g.id !== 'nails').map(card).join('');
+$('#nailCards').innerHTML = D.services.filter(g => g.id === 'nails').map(card).join('') +
+  '<article class="pc"><div class="bd"><h3>Совет</h3><p class="sub">Маникюр и окрашивание можно в один визит: выберите оба в dikidi.</p></div></article>';
+$('#masters').innerHTML = D.masters.map(m => '<div class="mst"><div class="av">фото<br>из dikidi</div><div><b>' + esc(m.name) + '</b><span>' + esc(m.role) + '</span></div></div>').join('');
+
+/* ---------- calculator state (from URL: ?p=c_blades_normal_complex_care) ---------- */
+const Q = new URLSearchParams(location.search);
+const st = P.decode(D, Q.get('p')) || {length:'blades', density:'normal', technique:'one', extras:[]};
+const nm = (list, id) => (D[list].find(x => x.id === id) || {}).name || '';
+
+function render(){
+  $('#lengths').innerHTML = D.lengths.map(l => '<button type="button" class="' + (st.length === l.id ? 'on' : '') + '" data-id="' + l.id + '">' + esc(l.name) + '<small>' + esc(l.hint) + '</small></button>').join('');
+  $('#densities').innerHTML = D.densities.map(d => '<button type="button" class="' + (st.density === d.id ? 'on' : '') + '" data-id="' + d.id + '">' + esc(d.name) + '</button>').join('');
+  $('#densHint').textContent = D.densities.find(d => d.id === st.density).hint;
+  $('#techs').innerHTML = D.techniques.map(t => {
+    const q = P.quote(D, st.length, st.density, t.id, []);
+    return '<button type="button" class="tech' + (st.technique === t.id ? ' on' : '') + '" data-id="' + t.id + '"><i></i><span><b>' + esc(t.name) + '</b><small>' + esc(t.desc) + '</small></span><span class="p">от ' + q.min + '</span></button>';
+  }).join('');
+  $('#extras').innerHTML = D.extras.map(e => {
+    const [a, z] = e.price[st.length];
+    return '<div class="ex-row' + (st.extras.includes(e.id) ? ' on' : '') + '" role="checkbox" tabindex="0" aria-checked="' + st.extras.includes(e.id) + '" data-id="' + e.id + '"><i></i><span><b>' + esc(e.name) + '</b><small>' + esc(e.desc) + '</small></span><span class="p">+' + esc(range(a, z)) + '</span></div>';
+  }).join('');
+  renderResult();
+  try { const u = new URLSearchParams(location.search); u.set('p', payload()); history.replaceState(null, '', '?' + u.toString() + location.hash); } catch (e) {}
+}
+const payload = () => P.encode(st.length, st.density, st.technique, st.extras);
+function summary(q){
+  return 'ДОГМА, окрашивание: ' + nm('techniques', st.technique) + ', ' + nm('lengths', st.length).toLowerCase() + ', ' + nm('densities', st.density).toLowerCase() +
+    (q.extras.length ? ', ' + q.extras.map(e => nm('extras', e).toLowerCase()).join(', ') : '') + ' - ' + P.fmtRange(q.min, q.max, cur) + ' (примерно).';
+}
+function renderResult(){
+  const q = P.quote(D, st.length, st.density, st.technique, st.extras);
+  const t = D.techniques.find(x => x.id === st.technique);
+  let h = '<div class="who">' + esc(t.name + ' · ' + nm('lengths', st.length).toLowerCase() + ' · ' + nm('densities', st.density).toLowerCase()) + '</div>';
+  h += '<div class="big"><b>' + esc(P.fmtRange(q.min, q.max, cur)) + '</b><span>примерно</span></div>';
+  h += '<ul class="lines">' + q.lines.map(l => '<li><span>' + esc(l.label) + '</span><b>' + esc(range(l.min, l.max)) + '</b></li>').join('') +
+    (t.density && q.k !== 1 ? '<li><span>Густота: ' + esc(nm('densities', st.density).toLowerCase()) + '</span><b>×' + q.k + '</b></li>' : '') + '</ul>';
+  h += '<h3>Что входит</h3><ul class="inc">' + q.includes.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>';
+  h += '<div class="honest"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.2"/></svg><span>' + esc(D.price_note) + '</span></div>';
+  h += '<div class="acts"><a class="btn js-book" href="' + esc(BOOKING_URL) + '" target="_blank" rel="noopener">Записаться в dikidi</a>' +
+    '<div class="two"><a class="btn ghost" id="toMaster" href="' + esc(BOT_URL(payload()) + '&to=master') + '" target="_top">Отправить мастеру</a>' +
+    '<button class="btn ghost" id="toSelf" type="button">Сохранить себе</button></div></div>';
+  h += '<ul class="why">' + D.price_factors.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+  $('#result').innerHTML = h;
+  $('#toSelf').onclick = () => share(summary(q));
+}
+let toastT;
+function toast(t){ const x = $('#toast'); x.textContent = t; x.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => x.classList.remove('show'), 2200); }
+async function share(text){
+  const url = location.href.split('#')[0] + '#calc';
+  try { if (navigator.share){ await navigator.share({title:'ДОГМА: расчёт окрашивания', text, url}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); toast('Расчёт скопирован'); } catch (e) { toast('Скопируйте ссылку из адресной строки'); }
+}
+$('#lengths').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ st.length = b.dataset.id; render(); } });
+$('#densities').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ st.density = b.dataset.id; render(); } });
+$('#techs').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ st.technique = b.dataset.id; render(); } });
+function toggleExtra(r){ const id = r.dataset.id; st.extras = st.extras.includes(id) ? st.extras.filter(x => x !== id) : st.extras.concat(id); render(); }
+$('#extras').addEventListener('click', e => { const r = e.target.closest('.ex-row'); if (r) toggleExtra(r); });
+$('#extras').addEventListener('keydown', e => { const r = e.target.closest('.ex-row'); if (r && (e.key === ' ' || e.key === 'Enter')){ e.preventDefault(); toggleExtra(r); } });
+render();
+// ?at=calc: open on the calculator without a #hash (a hash in an iframe would also scroll the parent page)
+if (Q.get('at') === 'calc') window.scrollTo(0, $('#calc').offsetTop - 58);
+})();
+</script>
+</body>
+</html>
